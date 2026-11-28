@@ -5,7 +5,9 @@ All notable changes to this project are documented here.
 ## [Unreleased]
 
 ### Added
-- Slovak translation (`sk`).
+- Slovak translation (`sk`), with full-word compass directions (severný,
+  severovýchodný, ...). A language's `compass` list may now have 8 entries
+  instead of 16.
 - `language`: optional per-card language override (`auto` by default, or
   e.g. `language: sk`), also available as a dropdown in the visual editor.
 

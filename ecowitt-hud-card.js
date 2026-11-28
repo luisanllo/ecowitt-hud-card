@@ -454,7 +454,7 @@ const STRINGS = {
       dewPoint: "Rosný bod",
       windChill: "Wind chill",
       humidex: "Humidex",
-      heatIndex: "Index tepelné zátěže",
+      heatIndex: "Index teplotné zátěže",
       wbgt: "Index WBGT (teplota vlhkého a kulového teploměru)",
       wbgtThresholds: "Prahy WBGT (5 hodnot v jednotce senzoru, např. 78, 82, 85, 88, 90; prázdné = TB MED 507 armády USA)",
       blackGlobe: "Teplota černé koule",
@@ -526,7 +526,7 @@ const STRINGS = {
       windChill: "Wind chill",
       humidex: "Humidex",
       uvIndex: "UV index",
-      heatRisk: "Tepelné riziko",
+      heatRisk: "Teplotné riziko",
       wbgt: "WBGT",
       blackGlobe: "Černá koule",
       pressure: "Tlak",
@@ -588,7 +588,7 @@ const STRINGS = {
       dewPoint: "Rosný bod",
       windChill: "Wind chill",
       humidex: "Humidex",
-      heatIndex: "Index tepelnej záťaže",
+      heatIndex: "Index teplotnej záťaže",
       wbgt: "Index WBGT (teplota vlhkého a guľového teplomera)",
       wbgtThresholds: "Prahy WBGT (5 hodnôt v jednotke senzora, napr. 78, 82, 85, 88, 90; prázdne = TB MED 507 armády USA)",
       blackGlobe: "Teplota čiernej gule",
@@ -651,6 +651,10 @@ const STRINGS = {
       "windy-variant": "Veterno a zamračené",
       exceptional: "Mimoriadne podmienky",
     },
+    // 8-point compass with full words. "\n" splits a two-part name over two
+    // lines inside the small compass circle; the text line next to it
+    // joins the parts with a hyphen (severo-východný).
+    compass: ["severný", "severo\nvýchodný", "východný", "juho\nvýchodný", "južný", "juho\nzápadný", "západný", "severo\nzápadný"],
     risk: { low: "Nízke", moderate: "Stredné", high: "Vysoké", veryHigh: "Veľmi vysoké", dangerous: "Nebezpečné", extreme: "Extrémne" },
     labels: {
       battery: "Batéria stanice",
@@ -660,7 +664,7 @@ const STRINGS = {
       windChill: "Wind chill",
       humidex: "Humidex",
       uvIndex: "UV index",
-      heatRisk: "Tepelné riziko",
+      heatRisk: "Teplotné riziko",
       wbgt: "WBGT",
       blackGlobe: "Čierna guľa",
       pressure: "Tlak",
@@ -678,7 +682,7 @@ const STRINGS = {
       raining: "Prší",
       rainPeak: "Špička",
       feelsLike: "Pocitová",
-      windFrom: "Smer",
+      windFrom: "Smer vetra:",
       gust: "Nárazy",
       windAvg: "Priem.",
       maxDailyGust: "Max. dnes",
@@ -1805,9 +1809,12 @@ const COMPASS = ["N", "NNE", "NE", "ENE", "E", "ESE", "SE", "SSE", "S", "SSW", "
 
 function compassLabel(deg, lang) {
   if (deg === null || deg === undefined || isNaN(deg)) return "—";
-  const idx = Math.round(((deg % 360) / 22.5)) % 16;
+  // A language may define either a 16-point or an 8-point (N, NE, E, SE,
+  // S, SW, W, NW) compass; the step size follows the array length.
   const arr = (STRINGS[lang] && STRINGS[lang].compass) || COMPASS;
-  return arr[(idx + 16) % 16];
+  const n = arr.length;
+  const idx = Math.round(((deg % 360) / (360 / n))) % n;
+  return arr[(idx + n) % n];
 }
 
 function conditionLabel(condition, lang) {
@@ -2429,7 +2436,7 @@ class EcowittHudCard extends HTMLElement {
         .wind { gap: 20px; padding: 16px 0; align-items: center; }
         .wind-compass { width: 64px; height: 64px; flex: none; border-radius: 50%; border: 1px solid var(--divider-color, rgba(0,0,0,.1)); position: relative; display: flex; align-items: center; justify-content: center; }
         .wind-compass ha-icon { position: absolute; --mdc-icon-size: 20px; transform-origin: center center; transition: transform .35s ease; }
-        .wind-compass span { font-size: 8px; color: var(--secondary-text-color, #70788a); }
+        .wind-compass span { font-size: 9px; line-height: 1.15; text-align: center; white-space: pre-line; color: var(--secondary-text-color, #70788a); }
         .wind-info { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 6px; }
         .wind-speed { font-size: 22px; font-weight: 600; }
         .wind-speed-unit { font-size: 11px; color: var(--secondary-text-color, #70788a); font-weight: 400; }
@@ -3106,7 +3113,7 @@ class EcowittHudCard extends HTMLElement {
     els.windBlock.style.display = c.wind_speed ? "" : "none";
     els.windSpeedVal.textContent = windSpeed.text;
     els.windSpeedUnit.textContent = windSpeed.unit || "km/h";
-    els.windDir.textContent = windDirVal.value !== null ? `${S.labels.windFrom} ${compassLabel(windDirVal.value, lang)} (${windDirVal.text}°)` : S.labels.dash;
+    els.windDir.textContent = windDirVal.value !== null ? `${S.labels.windFrom} ${compassLabel(windDirVal.value, lang).replace(/\n/g, "-")} (${windDirVal.text}°)` : S.labels.dash;
     const gustParts = [];
     if (windAvg.value !== null) gustParts.push(`${S.labels.windAvg} ${windAvg.text} ${windAvg.unit || windSpeed.unit || "km/h"}`);
     if (windGust.value !== null) gustParts.push(`${S.labels.gust} ${windGust.text} ${windGust.unit || "km/h"}`);
