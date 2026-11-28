@@ -64,6 +64,9 @@ const STRINGS = {
       rainToday: "Today's rainfall (mm)",
       rainEvent: "Rain event total (mm)",
       rainMonth: "Monthly rainfall (mm)",
+      rainHour: "Hourly rainfall (mm)",
+      rainWeek: "Weekly rainfall (mm)",
+      rainYear: "Yearly rainfall (mm)",
       rainCumulative: "Rain sensor is a cumulative counter (never resets)",
       rainWindowHours: "Rain window (hours)",
       moisture: "Rain / moisture sensor (optional)",
@@ -119,6 +122,9 @@ const STRINGS = {
       rainToday: "Today's total",
       rainEvent: "Event",
       rainMonth: "This month",
+      rainHour: "Last hour",
+      rainWeek: "This week",
+      rainYear: "This year",
       rainRateUnit: "mm/h",
       rainRateLabel: "Rain rate",
       rainSensor: "Rain sensor",
@@ -190,6 +196,9 @@ const STRINGS = {
       rainToday: "Dzisiejsze opady (mm)",
       rainEvent: "Opady bieżącego zdarzenia (mm)",
       rainMonth: "Opady w miesiącu (mm)",
+      rainHour: "Opady w ostatniej godzinie (mm)",
+      rainWeek: "Opady w tygodniu (mm)",
+      rainYear: "Opady w roku (mm)",
       rainCumulative: "Czujnik opadów jest licznikiem całkowitym (nigdy się nie resetuje)",
       rainWindowHours: "Okres zliczania opadów (godziny)",
       moisture: "Czujnik deszczu / wilgoci (opcjonalnie)",
@@ -255,6 +264,9 @@ const STRINGS = {
       rainToday: "Suma dzisiaj",
       rainEvent: "Zdarzenie",
       rainMonth: "Ten miesiąc",
+      rainHour: "Ostatnia godzina",
+      rainWeek: "Ten tydzień",
+      rainYear: "Ten rok",
       rainRateUnit: "mm/h",
       rainRateLabel: "Intensywność opadów",
       rainSensor: "Czujnik deszczu",
@@ -329,6 +341,9 @@ const STRINGS = {
       rainToday: "Lluvia acumulada hoy (mm)",
       rainEvent: "Lluvia del episodio (mm)",
       rainMonth: "Lluvia del mes (mm)",
+      rainHour: "Lluvia de la última hora (mm)",
+      rainWeek: "Lluvia de la semana (mm)",
+      rainYear: "Lluvia del año (mm)",
       rainCumulative: "El sensor de lluvia es un contador acumulado (no se resetea)",
       rainWindowHours: "Ventana de lluvia (horas)",
       moisture: "Estado de lluvia / humedad sensor (opcional)",
@@ -384,6 +399,9 @@ const STRINGS = {
       rainToday: "Acumulada hoy",
       rainEvent: "Episodio",
       rainMonth: "Este mes",
+      rainHour: "Última hora",
+      rainWeek: "Esta semana",
+      rainYear: "Este año",
       rainRateUnit: "mm/h",
       rainRateLabel: "Intensidad de lluvia",
       rainSensor: "Sensor lluvia",
@@ -455,6 +473,9 @@ const STRINGS = {
       rainToday: "Dnešní srážky (mm)",
       rainEvent: "Srážky aktuální události (mm)",
       rainMonth: "Měsíční srážky (mm)",
+      rainHour: "Srážky za poslední hodinu (mm)",
+      rainWeek: "Týdenní srážky (mm)",
+      rainYear: "Roční srážky (mm)",
       rainCumulative: "Dešťový senzor je kumulativní čítač (nikdy se neresetuje)",
       rainWindowHours: "Dešťové okno (hodiny)",
       moisture: "Senzor deště / vlhkosti (volitelné)",
@@ -510,6 +531,9 @@ const STRINGS = {
       rainToday: "Dnes celkem",
       rainEvent: "Událost",
       rainMonth: "Tento měsíc",
+      rainHour: "Poslední hodina",
+      rainWeek: "Tento týden",
+      rainYear: "Tento rok",
       rainRateUnit: "mm/h",
       rainRateLabel: "Intenzita deště",
       rainSensor: "Dešťový senzor",
@@ -582,6 +606,9 @@ const STRINGS = {
       rainToday: "Осадки за сегодня (мм)",
       rainEvent: "Осадки за текущий дождь (мм)",
       rainMonth: "Осадки за месяц (мм)",
+      rainHour: "Осадки за последний час (мм)",
+      rainWeek: "Осадки за неделю (мм)",
+      rainYear: "Осадки за год (мм)",
       rainCumulative: "Датчик осадков: накопительный счётчик (без сброса)",
       rainWindowHours: "Окно учёта осадков (часы)",
       moisture: "Датчик дождя/влажности (необязательно)",
@@ -637,6 +664,9 @@ const STRINGS = {
       rainToday: "Общее количество осадков за сегодня",
       rainEvent: "За дождь",
       rainMonth: "За месяц",
+      rainHour: "За час",
+      rainWeek: "За неделю",
+      rainYear: "За год",
       rainRateUnit: "мм/ч",
       rainRateLabel: "Интенсивность осадков",
       rainSensor: "Датчик дождя",
@@ -716,6 +746,9 @@ const STRINGS = {
       rainToday: "Heutiger Niederschlag (mm)",
       rainEvent: "Niederschlag des Regenereignisses (mm)",
       rainMonth: "Monatlicher Niederschlag (mm)",
+      rainHour: "Niederschlag der letzten Stunde (mm)",
+      rainWeek: "Wöchentlicher Niederschlag (mm)",
+      rainYear: "Jährlicher Niederschlag (mm)",
       rainCumulative: "Regensensor ist ein kumulativer Zähler (setzt sich nie zurück)",
       rainWindowHours: "Regenfenster (Stunden)",
       moisture: "Regen-/Feuchtigkeitssensor (optional)",
@@ -771,6 +804,9 @@ const STRINGS = {
       rainToday: "Heutige Summe",
       rainEvent: "Ereignis",
       rainMonth: "Dieser Monat",
+      rainHour: "Letzte Stunde",
+      rainWeek: "Diese Woche",
+      rainYear: "Dieses Jahr",
       rainRateUnit: "mm/h",
       rainRateLabel: "Regenintensität",
       rainSensor: "Regensensor",
@@ -845,6 +881,9 @@ const STRINGS = {
       rainToday: "Pluie du jour (mm)",
       rainEvent: "Pluie de l'épisode (mm)",
       rainMonth: "Pluie du mois (mm)",
+      rainHour: "Pluie de la dernière heure (mm)",
+      rainWeek: "Pluie de la semaine (mm)",
+      rainYear: "Pluie de l'année (mm)",
       rainCumulative: "Le capteur de pluie est un compteur cumulatif (ne se réinitialise jamais)",
       rainWindowHours: "Fenêtre de pluie (heures)",
       moisture: "Capteur de pluie/humidité (optionnel)",
@@ -900,6 +939,9 @@ const STRINGS = {
       rainToday: "Total du jour",
       rainEvent: "Épisode",
       rainMonth: "Ce mois",
+      rainHour: "Dernière heure",
+      rainWeek: "Cette semaine",
+      rainYear: "Cette année",
       rainRateUnit: "mm/h",
       rainRateLabel: "Intensité de la pluie",
       rainSensor: "Capteur de pluie",
@@ -974,6 +1016,9 @@ const STRINGS = {
       rainToday: "Chuva de hoje (mm)",
       rainEvent: "Chuva do episódio (mm)",
       rainMonth: "Chuva do mês (mm)",
+      rainHour: "Chuva da última hora (mm)",
+      rainWeek: "Chuva da semana (mm)",
+      rainYear: "Chuva do ano (mm)",
       rainCumulative: "O sensor de chuva é um contador cumulativo (nunca reinicia)",
       rainWindowHours: "Janela de chuva (horas)",
       moisture: "Sensor de chuva/umidade (opcional)",
@@ -1029,6 +1074,9 @@ const STRINGS = {
       rainToday: "Total de hoje",
       rainEvent: "Episódio",
       rainMonth: "Este mês",
+      rainHour: "Última hora",
+      rainWeek: "Esta semana",
+      rainYear: "Este ano",
       rainRateUnit: "mm/h",
       rainRateLabel: "Intensidade da chuva",
       rainSensor: "Sensor de chuva",
@@ -1103,6 +1151,9 @@ const STRINGS = {
       rainToday: "Pioggia di oggi (mm)",
       rainEvent: "Pioggia dell'evento (mm)",
       rainMonth: "Pioggia del mese (mm)",
+      rainHour: "Pioggia dell'ultima ora (mm)",
+      rainWeek: "Pioggia della settimana (mm)",
+      rainYear: "Pioggia dell'anno (mm)",
       rainCumulative: "Il sensore di pioggia è un contatore cumulativo (non si azzera mai)",
       rainWindowHours: "Finestra pioggia (ore)",
       moisture: "Sensore pioggia/umidità (opzionale)",
@@ -1158,6 +1209,9 @@ const STRINGS = {
       rainToday: "Totale odierno",
       rainEvent: "Evento",
       rainMonth: "Questo mese",
+      rainHour: "Ultima ora",
+      rainWeek: "Questa settimana",
+      rainYear: "Quest'anno",
       rainRateUnit: "mm/h",
       rainRateLabel: "Intensità pioggia",
       rainSensor: "Sensore pioggia",
@@ -1232,6 +1286,9 @@ const STRINGS = {
       rainToday: "Dagens nedbør (mm)",
       rainEvent: "Nedbør i aktuel regnhændelse (mm)",
       rainMonth: "Månedens nedbør (mm)",
+      rainHour: "Nedbør den seneste time (mm)",
+      rainWeek: "Ugens nedbør (mm)",
+      rainYear: "Årets nedbør (mm)",
       rainCumulative: "Regnsensoren er en kumulativ tæller (nulstilles aldrig)",
       rainWindowHours: "Regnvindue (timer)",
       moisture: "Regn-/fugtsensor (valgfrit)",
@@ -1287,6 +1344,9 @@ const STRINGS = {
       rainToday: "I dag i alt",
       rainEvent: "Hændelse",
       rainMonth: "Denne måned",
+      rainHour: "Seneste time",
+      rainWeek: "Denne uge",
+      rainYear: "I år",
       rainRateUnit: "mm/t",
       rainRateLabel: "Regnintensitet",
       rainSensor: "Regnsensor",
@@ -1359,6 +1419,9 @@ const STRINGS = {
       rainToday: "Neerslag vandaag (mm)",
       rainEvent: "Neerslag huidige bui (mm)",
       rainMonth: "Neerslag deze maand (mm)",
+      rainHour: "Neerslag afgelopen uur (mm)",
+      rainWeek: "Neerslag deze week (mm)",
+      rainYear: "Neerslag dit jaar (mm)",
       rainCumulative: "Regensensor is een cumulatieve teller (wordt nooit gereset)",
       rainWindowHours: "Regenvenster (uren)",
       moisture: "Regen-/vochtsensor (optioneel)",
@@ -1414,6 +1477,9 @@ const STRINGS = {
       rainToday: "Totaal vandaag",
       rainEvent: "Bui",
       rainMonth: "Deze maand",
+      rainHour: "Afgelopen uur",
+      rainWeek: "Deze week",
+      rainYear: "Dit jaar",
       rainRateUnit: "mm/u",
       rainRateLabel: "Regenintensiteit",
       rainSensor: "Regensensor",
@@ -1451,6 +1517,14 @@ const STRINGS = {
 const CHART_WIDTH = 300;
 const CHART_PADDING = 3;
 const DEFAULT_CHART_HEIGHT = 48;
+// Optional plain rain totals shown in the rain row.
+const RAIN_TOTAL_KEYS = ["rain_hour", "rain_event", "rain_week", "rain_month", "rain_year"];
+function rainTotalStat(key, label) {
+  return `<div class="stat clickable" data-k="${key}">
+            <div class="rain-val"><span class="v"></span> <span class="stat-unit u"></span></div>
+            <div class="rain-sub">${label}</div>
+          </div>`;
+}
 const CHART_SAMPLES = 120;
 const CHART_SMOOTH_MIN_MS = 15 * 60 * 1000;
 
@@ -1877,8 +1951,11 @@ function getFieldGroups(lang) {
         { name: "rain_rate_window_minutes", selector: { number: { min: 0, max: 60, mode: "box" } }, label: E.rainRateWindow },
         { name: "separate_rain_rate_label", selector: { boolean: {} }, label: E.separateRainRateLabel || STRINGS.en.editor.separateRainRateLabel },
         { name: "rain_today", selector: { entity: { domain: "sensor", device_class: "precipitation" } }, label: E.rainToday },
+        { name: "rain_hour", selector: { entity: { domain: "sensor", device_class: "precipitation" } }, label: E.rainHour },
         { name: "rain_event", selector: { entity: { domain: "sensor", device_class: "precipitation" } }, label: E.rainEvent },
+        { name: "rain_week", selector: { entity: { domain: "sensor", device_class: "precipitation" } }, label: E.rainWeek },
         { name: "rain_month", selector: { entity: { domain: "sensor", device_class: "precipitation" } }, label: E.rainMonth },
+        { name: "rain_year", selector: { entity: { domain: "sensor", device_class: "precipitation" } }, label: E.rainYear },
         { name: "rain_cumulative", selector: { boolean: {} }, label: E.rainCumulative },
         { name: "rain_window_hours", selector: { number: { min: 1, max: 168, mode: "box" } }, label: E.rainWindowHours },
         { name: "moisture", selector: { entity: {} }, label: E.moisture },
@@ -2276,18 +2353,15 @@ class EcowittHudCard extends HTMLElement {
             <div class="rain-val"><ha-icon class="rain-icon" style="--mdc-icon-size:18px;"></ha-icon><span class="v"></span> <span class="stat-unit u"></span></div>
             <div class="rain-sub moisture-sub"></div>
           </div>
+          ${rainTotalStat("rain_hour", S.labels.rainHour)}
           <div class="stat clickable" data-k="rain_today">
             <div class="rain-val"><span class="v"></span> <span class="stat-unit u"></span></div>
             <div class="rain-sub rain-today-sub">${S.labels.rainToday}</div>
           </div>
-          <div class="stat clickable" data-k="rain_event">
-            <div class="rain-val"><span class="v"></span> <span class="stat-unit u"></span></div>
-            <div class="rain-sub">${S.labels.rainEvent}</div>
-          </div>
-          <div class="stat clickable" data-k="rain_month">
-            <div class="rain-val"><span class="v"></span> <span class="stat-unit u"></span></div>
-            <div class="rain-sub">${S.labels.rainMonth}</div>
-          </div>
+          ${rainTotalStat("rain_event", S.labels.rainEvent)}
+          ${rainTotalStat("rain_week", S.labels.rainWeek)}
+          ${rainTotalStat("rain_month", S.labels.rainMonth)}
+          ${rainTotalStat("rain_year", S.labels.rainYear)}
           <div class="stat clickable" data-k="moisture">
             <div class="rain-val"><span class="v"></span></div>
             <div class="rain-sub moisture-state-sub">${S.labels.rainSensor}</div>
@@ -2963,10 +3037,10 @@ class EcowittHudCard extends HTMLElement {
       setStat("rain_today", rainToday.text, rainTodayUnit);
       els.rainTodaySub.textContent = S.labels.rainToday;
     }
-    const rainEvent = fmt(hass, c.rain_event, 1);
-    setStat("rain_event", rainEvent.text, rainEvent.unit || "mm");
-    const rainMonth = fmt(hass, c.rain_month, 1);
-    setStat("rain_month", rainMonth.text, rainMonth.unit || "mm");
+    for (const key of RAIN_TOTAL_KEYS) {
+      const total = fmt(hass, c[key], 1);
+      setStat(key, total.text, total.unit || "mm");
+    }
 
     // Moisture state, with optional "since HH:MM" sub-label sourced from a
     // last-wet/last-dry timestamp helper entity (e.g. an input_datetime
@@ -3055,7 +3129,7 @@ class EcowittHudCard extends HTMLElement {
     const gridKeys = ["humidity", "dew_point", "wind_chill", "humidex", "uv_index", "heat_index", "wbgt", "black_globe_temperature", "pressure", "illuminance", "solar_radiation"];
     els.gridBlock.style.display = gridKeys.some((k) => !!c[k]) ? "" : "none";
 
-    const rainKeys = ["rain_rate", "rain_today", "rain_event", "rain_month", "moisture"];
+    const rainKeys = ["rain_rate", "rain_today", ...RAIN_TOTAL_KEYS, "moisture"];
     els.rainBlock.style.display = rainKeys.some((k) => !!c[k]) ? "" : "none";
 
     const lightningKeys = ["lightning_strikes", "lightning_distance", "last_lightning"];

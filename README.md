@@ -90,8 +90,11 @@ optional, and the card automatically hides whatever you don't fill in.
 | `rain_rate_window_minutes` | No | Show the peak rain rate over the last N minutes instead of the instantaneous reading (`5` by default) — set to `0` for the raw instantaneous value |
 | `separate_rain_rate_label` | No | When `rain_rate_window_minutes: 0`, show a "Rain rate" sub-label instead of the wet/dry status text (`false` by default) |
 | `rain_today` | No | Today's accumulated rain (mm), or a cumulative counter if `rain_cumulative` is on |
+| `rain_hour` | No | Rain in the last hour (e.g. Ecowitt's Hourly Rain) |
 | `rain_event` | No | Rain of the current rain event (e.g. Ecowitt's Event Rain) |
+| `rain_week` | No | Rain this week (e.g. Ecowitt's Weekly Rain) |
 | `rain_month` | No | Rain this month (e.g. Ecowitt's Monthly Rain) |
+| `rain_year` | No | Rain this year (e.g. Ecowitt's Yearly Rain) |
 | `rain_cumulative` | No | Set if `rain_today` is a counter that never resets (e.g. a Zigbee2MQTT lifetime `precipitation` total) — the card then shows the total rain within `rain_window_hours` instead of the raw value |
 | `rain_window_hours` | No | Window size in hours used when `rain_cumulative` is on (`24` by default; ignored with `reset_daily`, which counts from midnight instead) |
 | `moisture` | No | Rain/moisture sensor (binary_sensor or sensor) |

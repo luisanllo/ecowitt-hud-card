@@ -2,6 +2,14 @@
 
 All notable changes to this project are documented here.
 
+## [1.16.0] - 2026-11-28
+
+### Added
+- `rain_hour`, `rain_week`, and `rain_year`: optional rain totals for the
+  last hour, the week, and the year (e.g. Ecowitt's Hourly, Weekly, and
+  Yearly Rain), shown in the rain row alongside today's, the event's, and
+  the month's. Requested by [@uetz0815](https://github.com/uetz0815) (#19).
+
 ## [1.15.1] - 2026-11-22
 
 ### Fixed
