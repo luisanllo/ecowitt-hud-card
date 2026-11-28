@@ -13,11 +13,12 @@
  *     url: /local/ecowitt-hud-card.js
  *     type: module
  *
- * UI language follows Home Assistant's configured language automatically.
+ * UI language follows Home Assistant's configured language automatically, or
+ * can be overridden per card via `language:` in the YAML/visual config.
  * Supported languages: English (en), Spanish (es), Polish (pl), Czech
- * (cs), Russian (ru), German (de), French (fr), Portuguese (pt), Italian
- * (it), Danish (da), Dutch (nl). Unsupported languages fall back to
- * English.
+ * (cs), Slovak (sk), Russian (ru), German (de), French (fr), Portuguese
+ * (pt), Italian (it), Danish (da), Dutch (nl). Unsupported languages
+ * fall back to English.
  * de/fr/pt/it are machine-translated and not yet reviewed by a native
  * speaker — corrections welcome.
  */
@@ -31,6 +32,8 @@ const STRINGS = {
       rain: "Rain",
       trend: "Trend",
       name: "Name (optional)",
+      language: "Language",
+      languageAuto: "Automatic (system default)",
       timeFormat: "Time format",
       timeFormatAuto: "Automatic (system default)",
       timeFormat12: "12-hour (AM/PM)",
@@ -451,7 +454,7 @@ const STRINGS = {
       dewPoint: "Rosný bod",
       windChill: "Wind chill",
       humidex: "Humidex",
-      heatIndex: "Index tepelné zátěže",
+      heatIndex: "Index teplotné zátěže",
       wbgt: "Index WBGT (teplota vlhkého a kulového teploměru)",
       wbgtThresholds: "Prahy WBGT (5 hodnot v jednotce senzoru, např. 78, 82, 85, 88, 90; prázdné = TB MED 507 armády USA)",
       blackGlobe: "Teplota černé koule",
@@ -523,7 +526,7 @@ const STRINGS = {
       windChill: "Wind chill",
       humidex: "Humidex",
       uvIndex: "UV index",
-      heatRisk: "Tepelné riziko",
+      heatRisk: "Teplotné riziko",
       wbgt: "WBGT",
       blackGlobe: "Černá koule",
       pressure: "Tlak",
@@ -561,6 +564,144 @@ const STRINGS = {
       agoFormat: "Před {0}",
       solarRadiation: "Solární radiace",
       noDetection: "Bez detekce",
+      day: "d",
+    },
+  },
+  sk: {
+    editor: {
+      general: "Všeobecné",
+      thermalAir: "Teplota / vzduch",
+      wind: "Vietor",
+      rain: "Dážď",
+      trend: "Trend",
+      name: "Názov (voliteľné)",
+      language: "Jazyk",
+      languageAuto: "Automaticky (systémový)",
+      timeFormat: "Formát času",
+      timeFormatAuto: "Automaticky (systémový)",
+      timeFormat12: "12-hodinový (AM/PM)",
+      timeFormat24: "24-hodinový",
+      temperature: "Teplota",
+      apparentTemperature: "Pocitová teplota",
+      weatherCondition: "Celkový stav (entita počasia alebo textový senzor)",
+      battery: "Batéria stanice (voliteľné)",
+      dewPoint: "Rosný bod",
+      windChill: "Wind chill",
+      humidex: "Humidex",
+      heatIndex: "Index teplotnej záťaže",
+      wbgt: "Index WBGT (teplota vlhkého a guľového teplomera)",
+      wbgtThresholds: "Prahy WBGT (5 hodnôt v jednotke senzora, napr. 78, 82, 85, 88, 90; prázdne = TB MED 507 armády USA)",
+      blackGlobe: "Teplota čiernej gule",
+      humidity: "Relatívna vlhkosť",
+      pressure: "Atmosférický tlak",
+      pressureDecimals: "Počet desatinných miest tlaku (0-2, predvolené: 2 pre inHg, inak 0)",
+      pressureTrend: "Trend tlaku (voliteľné)",
+      uvIndex: "UV index",
+      illuminance: "Intenzita osvetlenia (lux)",
+      solarRadiation: "Solárne žiarenie (W/m²)",
+      windSpeed: "Rýchlosť vetra",
+      windSpeedAvg: "Priemerná rýchlosť vetra (napr. 10-minútový priemer)",
+      windGust: "Rýchlosť nárazu vetra",
+      maxDailyGust: "Maximálny náraz vetra dnes",
+      windDirection: "Smer vetra (v stupňoch)",
+      rainRate: "Intenzita dažďa (mm/h)",
+      rainRateWindow: "Okno špičky dažďa (minúty, 0 = okamžite)",
+      separateRainRateLabel: "Zobraziť popis intenzity namiesto stavu dažďa",
+      rainToday: "Dnešné zrážky (mm)",
+      rainEvent: "Zrážky aktuálnej udalosti (mm)",
+      rainMonth: "Mesačné zrážky (mm)",
+      rainHour: "Zrážky za poslednú hodinu (mm)",
+      rainWeek: "Týždenné zrážky (mm)",
+      rainYear: "Ročné zrážky (mm)",
+      rainCumulative: "Dažďový senzor je kumulatívny čítač (nikdy sa neresetuje)",
+      rainWindowHours: "Dažďové okno (hodiny)",
+      moisture: "Senzor dažďa / vlhkosti (voliteľné)",
+      lastWetTimestamp: "Pomocník s časom posledného mokrého stavu (voliteľné)",
+      lastDryTimestamp: "Pomocník s časom posledného suchého stavu (voliteľné)",
+      showTrend: "Zobraziť graf trendu teploty",
+      trendHours: "Zobraziť históriu za (hodín)",
+      resetDaily: "Resetovať max/min a graf trendu o polnoci (miestny čas) namiesto kĺzavého okna",
+      trendOverlay: "Druhá čiara v grafe trendu (vyžaduje zodpovedajúci senzor vyššie)",
+      trendOverlayNone: "Žiadna",
+      trendChartHeight: "Výška grafu (px)",
+      trendTempColor: "Farba čiary teploty (predvolená: zelená)",
+      trendHumidityColor: "Farba čiary vlhkosti (predvolená: modrá)",
+      trendPressureColor: "Farba čiary tlaku (predvolená: fialová)",
+      showSunBar: "Zobraziť lištu polohy slnka",
+      showDuskTime: "Zobraziť čas súmraku na lište polohy slnka",
+      lightning: "Blesky",
+      lightningStrikes: "Senzor počtu úderov",
+      lightningDistance: "Senzor vzdialenosti úderu",
+      lastLightningTime: "Senzor času posledného úderu",
+    },
+    conditions: {
+      "clear-night": "Jasno (noc)",
+      cloudy: "Zamračené",
+      fog: "Hmla",
+      hail: "Krupobitie",
+      lightning: "Búrka",
+      "lightning-rainy": "Búrka s dažďom",
+      partlycloudy: "Polojasno",
+      pouring: "Lejak",
+      rainy: "Dážď",
+      snowy: "Sneženie",
+      "snowy-rainy": "Dážď so snehom",
+      sunny: "Slnečno",
+      windy: "Veterno",
+      "windy-variant": "Veterno a zamračené",
+      exceptional: "Mimoriadne podmienky",
+    },
+    // 8-point compass with full words. "\n" splits a two-part name over two
+    // lines inside the small compass circle; the text line next to it
+    // joins the parts with a hyphen (severo-východný).
+    compass: ["severný", "severo\nvýchodný", "východný", "juho\nvýchodný", "južný", "juho\nzápadný", "západný", "severo\nzápadný"],
+    risk: { low: "Nízke", moderate: "Stredné", high: "Vysoké", veryHigh: "Veľmi vysoké", dangerous: "Nebezpečné", extreme: "Extrémne" },
+    labels: {
+      battery: "Batéria stanice",
+      trend: "Trend teploty",
+      humidity: "Vlhkosť",
+      dewPoint: "Rosný bod",
+      windChill: "Wind chill",
+      humidex: "Humidex",
+      uvIndex: "UV index",
+      heatRisk: "Teplotné riziko",
+      wbgt: "WBGT",
+      blackGlobe: "Čierna guľa",
+      pressure: "Tlak",
+      illuminance: "Osvetlenie",
+      rainToday: "Dnes celkom",
+      rainEvent: "Udalosť",
+      rainMonth: "Tento mesiac",
+      rainHour: "Posledná hodina",
+      rainWeek: "Tento týždeň",
+      rainYear: "Tento rok",
+      rainRateUnit: "mm/h",
+      rainRateLabel: "Intenzita dažďa",
+      rainSensor: "Dažďový senzor",
+      noRain: "Neprší",
+      raining: "Prší",
+      rainPeak: "Špička",
+      feelsLike: "Pocitová",
+      windFrom: "Smer vetra:",
+      gust: "Nárazy",
+      windAvg: "Priem.",
+      maxDailyGust: "Max. dnes",
+      nightfallIn: "Stmievanie za",
+      duskAt: "Súmrak",
+      sunriseIn: "Východ slnka za",
+      noHistory: "Zatiaľ nie je k dispozícii žiadna história recordera",
+      today: "Dnes",
+      lessThanMin: "menej ako 1 min",
+      min: "min",
+      hour: "h",
+      since: "Zmena:",
+      dash: "—",
+      strikeCount: "Údery",
+      lightningDistance: "Vzdialenosť",
+      lastStrike: "Posledný úder",
+      agoFormat: "Pred {0}",
+      solarRadiation: "Solárne žiarenie",
+      noDetection: "Bez detekcie",
       day: "d",
     },
   },
@@ -1631,11 +1772,18 @@ const COLORS = {
   neutral: "#8a92a3", // steady/unknown/default
 };
 
-function detectLang(hass) {
+function detectLang(hass, config) {
+  // An explicit `language:` in the card config wins over everything else
+  // ("auto" or empty means: follow Home Assistant).
+  const configured =
+    config && typeof config.language === "string" ? config.language.trim() : "";
+  const useConfigured = configured && configured.toLowerCase() !== "auto";
+
   // Home Assistant normally exposes the selected UI language in
   // hass.locale.language. Keep hass.language and the browser locale as
   // fallbacks for compatibility with older HA versions / initial rendering.
   const raw =
+    (useConfigured && configured) ||
     (hass && hass.locale && hass.locale.language) ||
     (hass && hass.language) ||
     (typeof navigator !== "undefined" && navigator.language) ||
@@ -1661,9 +1809,12 @@ const COMPASS = ["N", "NNE", "NE", "ENE", "E", "ESE", "SE", "SSE", "S", "SSW", "
 
 function compassLabel(deg, lang) {
   if (deg === null || deg === undefined || isNaN(deg)) return "—";
-  const idx = Math.round(((deg % 360) / 22.5)) % 16;
+  // A language may define either a 16-point or an 8-point (N, NE, E, SE,
+  // S, SW, W, NW) compass; the step size follows the array length.
   const arr = (STRINGS[lang] && STRINGS[lang].compass) || COMPASS;
-  return arr[(idx + 16) % 16];
+  const n = arr.length;
+  const idx = Math.round(((deg % 360) / (360 / n))) % n;
+  return arr[(idx + n) % n];
 }
 
 function conditionLabel(condition, lang) {
@@ -1894,6 +2045,30 @@ function getFieldGroups(lang) {
       schema: [
         { name: "name", selector: { text: {} }, label: E.name },
         {
+          name: "language",
+          selector: {
+            select: {
+              mode: "dropdown",
+              options: [
+                { value: "auto", label: E.languageAuto || STRINGS.en.editor.languageAuto },
+                { value: "en", label: "English (en)" },
+                { value: "es", label: "Español (es)" },
+                { value: "pl", label: "Polski (pl)" },
+                { value: "cs", label: "Čeština (cs)" },
+                { value: "sk", label: "Slovenčina (sk)" },
+                { value: "ru", label: "Русский (ru)" },
+                { value: "de", label: "Deutsch (de)" },
+                { value: "fr", label: "Français (fr)" },
+                { value: "pt", label: "Português (pt)" },
+                { value: "it", label: "Italiano (it)" },
+                { value: "da", label: "Dansk (da)" },
+                { value: "nl", label: "Nederlands (nl)" },
+              ],
+            },
+          },
+          label: E.language || STRINGS.en.editor.language,
+        },
+        {
           name: "time_format",
           selector: {
             select: {
@@ -2015,7 +2190,7 @@ class EcowittHudCardEditor extends HTMLElement {
   }
   setConfig(config) {
     this._config = this._withDefaults(config);
-    if (this._form) {
+    if (this._form && this._builtLang === detectLang(this._hass, this._config)) {
       // Typing in the form fires value-changed -> config-changed, and HA
       // round-trips that straight back into setConfig(). Just refresh the
       // data on the existing form instead of tearing it down each time,
@@ -2027,7 +2202,7 @@ class EcowittHudCardEditor extends HTMLElement {
   }
   set hass(hass) {
     this._hass = hass;
-    const lang = detectLang(hass);
+    const lang = detectLang(hass, this._config);
     if (this._form && this._builtLang === lang) {
       // cheap update: keeps the existing DOM (open sections, focus, scroll)
       // intact instead of rebuilding the whole form on every state change.
@@ -2041,7 +2216,7 @@ class EcowittHudCardEditor extends HTMLElement {
   }
   _render() {
     if (!this._hass || !this._config) return;
-    this._builtLang = detectLang(this._hass);
+    this._builtLang = detectLang(this._hass, this._config);
     const groups = getFieldGroups(this._builtLang).map((g) => ({
       name: g.title,
       type: "expandable",
@@ -2081,7 +2256,7 @@ class EcowittHudCard extends HTMLElement {
     // keystroke. Once the DOM exists, just refresh the bound values
     // instead of tearing down and rebuilding the whole card each time
     // (which flickered and re-hit the history API needlessly).
-    if (!this._els) {
+    if (!this._els || this._builtLang !== detectLang(this._hass, newConfig)) {
       this._buildStatic();
       return;
     }
@@ -2151,7 +2326,7 @@ class EcowittHudCard extends HTMLElement {
 
     this._hass = hass;
 
-    const currentLang = detectLang(hass);
+    const currentLang = detectLang(hass, this._config);
 
     // setConfig() may run before HA supplies `hass`, so the card can initially
     // be built using the browser/default language. Rebuild whenever the real
@@ -2201,7 +2376,7 @@ class EcowittHudCard extends HTMLElement {
     return 6;
   }
   _lang() {
-    return this._builtLang || detectLang(this._hass);
+    return this._builtLang || detectLang(this._hass, this._config);
   }
   _openMoreInfo(entityId) {
     if (!entityId) return;
@@ -2211,7 +2386,7 @@ class EcowittHudCard extends HTMLElement {
     this.dispatchEvent(ev);
   }
   _buildStatic() {
-    const lang = detectLang(this._hass);
+    const lang = detectLang(this._hass, this._config);
     this._builtLang = lang;
     const S = STRINGS[lang];
     const root = this.shadowRoot;
@@ -2261,7 +2436,7 @@ class EcowittHudCard extends HTMLElement {
         .wind { gap: 20px; padding: 16px 0; align-items: center; }
         .wind-compass { width: 64px; height: 64px; flex: none; border-radius: 50%; border: 1px solid var(--divider-color, rgba(0,0,0,.1)); position: relative; display: flex; align-items: center; justify-content: center; }
         .wind-compass ha-icon { position: absolute; --mdc-icon-size: 20px; transform-origin: center center; transition: transform .35s ease; }
-        .wind-compass span { font-size: 8px; color: var(--secondary-text-color, #70788a); }
+        .wind-compass span { font-size: 9px; line-height: 1.15; text-align: center; white-space: pre-line; color: var(--secondary-text-color, #70788a); }
         .wind-info { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 6px; }
         .wind-speed { font-size: 22px; font-weight: 600; }
         .wind-speed-unit { font-size: 11px; color: var(--secondary-text-color, #70788a); font-weight: 400; }
@@ -2938,7 +3113,7 @@ class EcowittHudCard extends HTMLElement {
     els.windBlock.style.display = c.wind_speed ? "" : "none";
     els.windSpeedVal.textContent = windSpeed.text;
     els.windSpeedUnit.textContent = windSpeed.unit || "km/h";
-    els.windDir.textContent = windDirVal.value !== null ? `${S.labels.windFrom} ${compassLabel(windDirVal.value, lang)} (${windDirVal.text}°)` : S.labels.dash;
+    els.windDir.textContent = windDirVal.value !== null ? `${S.labels.windFrom} ${compassLabel(windDirVal.value, lang).replace(/\n/g, "-")} (${windDirVal.text}°)` : S.labels.dash;
     const gustParts = [];
     if (windAvg.value !== null) gustParts.push(`${S.labels.windAvg} ${windAvg.text} ${windAvg.unit || windSpeed.unit || "km/h"}`);
     if (windGust.value !== null) gustParts.push(`${S.labels.gust} ${windGust.text} ${windGust.unit || "km/h"}`);

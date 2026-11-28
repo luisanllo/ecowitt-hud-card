@@ -30,7 +30,7 @@ history dialog.
 - 👆 Every value opens Home Assistant's native history dialog when tapped
 - 🎨 Visual editor — no YAML required
 - 🌗 Follows Home Assistant's light/dark theme automatically
-- 🌍 UI in English, Spanish, Polish, Czech, Russian, German, French, Portuguese, Italian, Danish, or Dutch, auto-detected from your Home Assistant language
+- 🌍 UI in English, Spanish, Polish, Czech, Slovak, Russian, German, French, Portuguese, Italian, Danish, or Dutch, auto-detected from your Home Assistant language or set per card with `language`
 
 ## Installation
 
@@ -61,6 +61,7 @@ optional, and the card automatically hides whatever you don't fill in.
 |---|---|---|
 | `temperature` | Yes | Current temperature sensor |
 | `name` | No | Title shown on the card |
+| `language` | No | Card language: `auto` (follow Home Assistant, default), or one of `en`, `es`, `pl`, `cs`, `sk`, `ru`, `de`, `fr`, `pt`, `it`, `da`, `nl` — e.g. `language: sk` |
 | `time_format` | No | `auto` (system default), `12`, or `24` — controls the clock format used for sunrise/sunset and high/low times (`auto` by default) |
 | `apparent_temperature` | No | Feels-like temperature |
 | `weather_condition` | No | Condition entity (text like `sunny`, `cloudy`...) |
