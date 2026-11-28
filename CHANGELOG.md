@@ -2,6 +2,13 @@
 
 All notable changes to this project are documented here.
 
+## [Unreleased]
+
+### Added
+- Slovak translation (`sk`).
+- `language`: optional per-card language override (`auto` by default, or
+  e.g. `language: sk`), also available as a dropdown in the visual editor.
+
 ## [1.16.0] - 2026-11-28
 
 ### Added
