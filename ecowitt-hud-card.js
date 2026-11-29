@@ -166,6 +166,8 @@ const STRINGS = {
       rain: "Opady",
       trend: "Trend",
       name: "Nazwa (opcjonalnie)",
+      language: "Język",
+      languageAuto: "Automatyczny (domyślny systemowy)",
       timeFormat: "Format czasu",
       timeFormatAuto: "Automatyczny (domyślny systemowy)",
       timeFormat12: "12-godzinny (AM/PM)",
@@ -311,6 +313,8 @@ const STRINGS = {
       rain: "Lluvia",
       trend: "Tendencia",
       name: "Nombre (opcional)",
+      language: "Idioma",
+      languageAuto: "Automático (según el sistema)",
       timeFormat: "Formato de hora",
       timeFormatAuto: "Automático (según el sistema)",
       timeFormat12: "12 horas (AM/PM)",
@@ -443,6 +447,8 @@ const STRINGS = {
       rain: "Déšť",
       trend: "Trend",
       name: "Název (volitelné)",
+      language: "Jazyk",
+      languageAuto: "Automaticky (systémový)",
       timeFormat: "Formát času",
       timeFormatAuto: "Automaticky (systémový)",
       timeFormat12: "12hodinový (AM/PM)",
@@ -454,7 +460,7 @@ const STRINGS = {
       dewPoint: "Rosný bod",
       windChill: "Wind chill",
       humidex: "Humidex",
-      heatIndex: "Index teplotné zátěže",
+      heatIndex: "Index tepelné zátěže",
       wbgt: "Index WBGT (teplota vlhkého a kulového teploměru)",
       wbgtThresholds: "Prahy WBGT (5 hodnot v jednotce senzoru, např. 78, 82, 85, 88, 90; prázdné = TB MED 507 armády USA)",
       blackGlobe: "Teplota černé koule",
@@ -526,7 +532,7 @@ const STRINGS = {
       windChill: "Wind chill",
       humidex: "Humidex",
       uvIndex: "UV index",
-      heatRisk: "Teplotné riziko",
+      heatRisk: "Tepelné riziko",
       wbgt: "WBGT",
       blackGlobe: "Černá koule",
       pressure: "Tlak",
@@ -653,7 +659,7 @@ const STRINGS = {
     },
     // 8-point compass with full words. "\n" splits a two-part name over two
     // lines inside the small compass circle; the text line next to it
-    // joins the parts with a hyphen (severo-východný).
+    // writes it as one word (severovýchodný).
     compass: ["severný", "severo\nvýchodný", "východný", "juho\nvýchodný", "južný", "juho\nzápadný", "západný", "severo\nzápadný"],
     risk: { low: "Nízke", moderate: "Stredné", high: "Vysoké", veryHigh: "Veľmi vysoké", dangerous: "Nebezpečné", extreme: "Extrémne" },
     labels: {
@@ -714,6 +720,8 @@ const STRINGS = {
       rain: "Дождь",
       trend: "Тренд",
       name: "Имя (опцион.)",
+      language: "Язык",
+      languageAuto: "Автомат. (по умолч.)",
       timeFormat: "Формат времени",
       timeFormatAuto: "Автомат. (по умолч.)",
       timeFormat12: "12-ч (AM/PM)",
@@ -840,7 +848,7 @@ const STRINGS = {
   },
   // The languages below (de, fr, pt, it) are machine-translated and have
   // not been reviewed by a native speaker, unlike "es", the
-  // community-contributed "pl", "cs", "ru", and "nl", and the native-reviewed
+  // community-contributed "pl", "cs", "sk", "ru", and "nl", and the native-reviewed
   // Danish translation — they may contain mistakes or awkward phrasing.
   // Corrections via issue/PR are very welcome.
   de: {
@@ -854,6 +862,8 @@ const STRINGS = {
       rain: "Regen",
       trend: "Trend",
       name: "Name (optional)",
+      language: "Sprache",
+      languageAuto: "Automatisch (Systemstandard)",
       timeFormat: "Zeitformat",
       timeFormatAuto: "Automatisch (Systemstandard)",
       timeFormat12: "12-Stunden (AM/PM)",
@@ -989,6 +999,8 @@ const STRINGS = {
       rain: "Pluie",
       trend: "Tendance",
       name: "Nom (optionnel)",
+      language: "Langue",
+      languageAuto: "Automatique (système)",
       timeFormat: "Format de l'heure",
       timeFormatAuto: "Automatique (système)",
       timeFormat12: "12 heures (AM/PM)",
@@ -1124,6 +1136,8 @@ const STRINGS = {
       rain: "Chuva",
       trend: "Tendência",
       name: "Nome (opcional)",
+      language: "Idioma",
+      languageAuto: "Automático (padrão do sistema)",
       timeFormat: "Formato de hora",
       timeFormatAuto: "Automático (padrão do sistema)",
       timeFormat12: "12 horas (AM/PM)",
@@ -1259,6 +1273,8 @@ const STRINGS = {
       rain: "Pioggia",
       trend: "Tendenza",
       name: "Nome (opzionale)",
+      language: "Lingua",
+      languageAuto: "Automatico (predefinito di sistema)",
       timeFormat: "Formato ora",
       timeFormatAuto: "Automatico (predefinito di sistema)",
       timeFormat12: "12 ore (AM/PM)",
@@ -1394,6 +1410,8 @@ const STRINGS = {
       rain: "Regn",
       trend: "Trend",
       name: "Navn (valgfrit)",
+      language: "Sprog",
+      languageAuto: "Automatisk (systemstandard)",
       timeFormat: "Tidsformat",
       timeFormatAuto: "Automatisk (systemstandard)",
       timeFormat12: "12-timers (AM/PM)",
@@ -1527,6 +1545,8 @@ const STRINGS = {
       rain: "Regen",
       trend: "Trend",
       name: "Naam (optioneel)",
+      language: "Taal",
+      languageAuto: "Automatisch (systeemstandaard)",
       timeFormat: "Tijdnotatie",
       timeFormatAuto: "Automatisch (systeemstandaard)",
       timeFormat12: "12-uurs (AM/PM)",
@@ -2190,7 +2210,7 @@ class EcowittHudCardEditor extends HTMLElement {
   }
   setConfig(config) {
     this._config = this._withDefaults(config);
-    if (this._form && this._builtLang === detectLang(this._hass, this._config)) {
+    if (this._form) {
       // Typing in the form fires value-changed -> config-changed, and HA
       // round-trips that straight back into setConfig(). Just refresh the
       // data on the existing form instead of tearing it down each time,
@@ -2202,7 +2222,9 @@ class EcowittHudCardEditor extends HTMLElement {
   }
   set hass(hass) {
     this._hass = hass;
-    const lang = detectLang(hass, this._config);
+    // The editor speaks the user's Home Assistant language, not the card's
+    // `language` override (which is about what the dashboard shows).
+    const lang = detectLang(hass);
     if (this._form && this._builtLang === lang) {
       // cheap update: keeps the existing DOM (open sections, focus, scroll)
       // intact instead of rebuilding the whole form on every state change.
@@ -2216,7 +2238,7 @@ class EcowittHudCardEditor extends HTMLElement {
   }
   _render() {
     if (!this._hass || !this._config) return;
-    this._builtLang = detectLang(this._hass, this._config);
+    this._builtLang = detectLang(this._hass);
     const groups = getFieldGroups(this._builtLang).map((g) => ({
       name: g.title,
       type: "expandable",
@@ -3113,7 +3135,7 @@ class EcowittHudCard extends HTMLElement {
     els.windBlock.style.display = c.wind_speed ? "" : "none";
     els.windSpeedVal.textContent = windSpeed.text;
     els.windSpeedUnit.textContent = windSpeed.unit || "km/h";
-    els.windDir.textContent = windDirVal.value !== null ? `${S.labels.windFrom} ${compassLabel(windDirVal.value, lang).replace(/\n/g, "-")} (${windDirVal.text}°)` : S.labels.dash;
+    els.windDir.textContent = windDirVal.value !== null ? `${S.labels.windFrom} ${compassLabel(windDirVal.value, lang).replace(/\n/g, "")} (${windDirVal.text}°)` : S.labels.dash;
     const gustParts = [];
     if (windAvg.value !== null) gustParts.push(`${S.labels.windAvg} ${windAvg.text} ${windAvg.unit || windSpeed.unit || "km/h"}`);
     if (windGust.value !== null) gustParts.push(`${S.labels.gust} ${windGust.text} ${windGust.unit || "km/h"}`);

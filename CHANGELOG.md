@@ -2,7 +2,7 @@
 
 All notable changes to this project are documented here.
 
-## [Unreleased]
+## [1.17.0] - 2026-11-29
 
 ### Added
 - Slovak translation (`sk`), with full-word compass directions (severný,
@@ -10,6 +10,9 @@ All notable changes to this project are documented here.
   instead of 16.
 - `language`: optional per-card language override (`auto` by default, or
   e.g. `language: sk`), also available as a dropdown in the visual editor.
+  The editor itself stays in Home Assistant's language.
+
+Contributed by [@rt-tux](https://github.com/rt-tux) (#20).
 
 ## [1.16.0] - 2026-11-28
 

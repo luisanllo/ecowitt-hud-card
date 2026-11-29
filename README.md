@@ -242,14 +242,16 @@ moisture: binary_sensor.my_station_rain_status
 - The card's language follows Home Assistant's configured UI language
   (`hass.locale.language`, with `hass.language` and the browser locale as
   fallbacks), normalized to its base subtag (e.g. `pl-PL` → `pl`).
-  Currently supported: English, Spanish, Polish, Czech, Russian, German,
-  French, Portuguese, Italian, Danish, and Dutch. Unsupported languages
-  fall back to English. A language change is picked up live, without
-  needing to reload Home Assistant. German, French, Portuguese, and
-  Italian are machine-translated and haven't been reviewed by a native
+  Currently supported: English, Spanish, Polish, Czech, Slovak, Russian,
+  German, French, Portuguese, Italian, Danish, and Dutch. Unsupported
+  languages fall back to English. A language change is picked up live,
+  without needing to reload Home Assistant. Set `language` to show a card
+  in a specific language regardless of Home Assistant's; the visual editor
+  itself stays in Home Assistant's language. German, French, Portuguese,
+  and Italian are machine-translated and haven't been reviewed by a native
   speaker (unlike Spanish, the community-contributed Polish, Czech,
-  Russian, and Dutch translations, and the native-reviewed Danish one) —
-  corrections are very welcome via an issue or PR.
+  Slovak, Russian, and Dutch translations, and the native-reviewed Danish
+  one) — corrections are very welcome via an issue or PR.
 - Durations (trend chart header, high/low times, "X ago" lightning
   timestamps) use each language's own hour/minute/day abbreviations
   instead of a hardcoded "h".
@@ -260,7 +262,8 @@ moisture: binary_sensor.my_station_rain_status
   Dutch uses O for Oost and Z for Zuid).
   Polish and Czech deliberately keep the international N/NNE/... form,
   since their native
-  initials either clash with each other or with this scheme.
+  initials either clash with each other or with this scheme. Slovak uses
+  full words on an 8-point compass instead (severný, severovýchodný...).
 
 ## Contributing
 
@@ -307,6 +310,11 @@ Contributions from [@douternitou](https://github.com/douternitou):
 
 - Dutch translation
   ([#18](https://github.com/luisanllo/ecowitt-hud-card/issues/18)).
+
+Contributions from [@rt-tux](https://github.com/rt-tux):
+
+- Slovak translation and the per-card `language` option
+  ([#20](https://github.com/luisanllo/ecowitt-hud-card/pull/20)).
 
 ## License
 
