@@ -17,8 +17,8 @@
  * can be overridden per card via `language:` in the YAML/visual config.
  * Supported languages: English (en), Spanish (es), Polish (pl), Czech
  * (cs), Slovak (sk), Russian (ru), German (de), French (fr), Portuguese
- * (pt), Italian (it), Danish (da), Dutch (nl). Unsupported languages
- * fall back to English.
+ * (pt), Italian (it), Danish (da), Dutch (nl), Norwegian Bokmål (nb).
+ * Unsupported languages fall back to English.
  * de/fr/pt/it are machine-translated and not yet reviewed by a native
  * speaker — corrections welcome.
  */
@@ -848,7 +848,7 @@ const STRINGS = {
   },
   // The languages below (de, fr, pt, it) are machine-translated and have
   // not been reviewed by a native speaker, unlike "es", the
-  // community-contributed "pl", "cs", "sk", "ru", and "nl", and the native-reviewed
+  // community-contributed "pl", "cs", "sk", "ru", "nl", and "nb", and the native-reviewed
   // Danish translation — they may contain mistakes or awkward phrasing.
   // Corrections via issue/PR are very welcome.
   de: {
@@ -1671,6 +1671,142 @@ const STRINGS = {
       day: "d",
     },
   },
+  nb: {
+    // Norwegian cardinal points: Nord(N), Øst(Ø), Sør(S), Vest(V)
+    compass: ["N", "NNØ", "NØ", "ØNØ", "Ø", "ØSØ", "SØ", "SSØ", "S", "SSV", "SV", "VSV", "V", "VNV", "NV", "NNV"],
+    editor: {
+      general: "Generelt",
+      thermalAir: "Temperatur / luft",
+      wind: "Vind",
+      rain: "Regn",
+      trend: "Trend",
+      name: "Navn (valgfritt)",
+      language: "Språk",
+      languageAuto: "Automatisk (systemstandard)",
+      timeFormat: "Tidsformat",
+      timeFormatAuto: "Automatisk (systemstandard)",
+      timeFormat12: "12-timers (AM/PM)",
+      timeFormat24: "24-timers",
+      temperature: "Temperatur",
+      apparentTemperature: "Føles som-temperatur",
+      weatherCondition: "Generelle værforhold (værentitet eller tekstsensor)",
+      battery: "Stasjonsbatteri (valgfritt)",
+      dewPoint: "Duggpunkt",
+      windChill: "Vindavkjøling",
+      humidex: "Humidex",
+      heatIndex: "Varmestressindeks",
+      wbgt: "WBGT-indeks (våtkule- og globetemperatur)",
+      wbgtThresholds: "WBGT-grenseverdier (5 verdier i sensorens enhet, f.eks. 78, 82, 85, 88, 90; tom = US Army TB MED 507)",
+      blackGlobe: "Sort globetemperatur",
+      humidity: "Relativ luftfuktighet",
+      pressure: "Lufttrykk",
+      pressureDecimals: "Antall desimaler for trykk (0-2, standard: 2 for inHg, ellers 0)",
+      pressureTrend: "Trykktendens (valgfritt)",
+      uvIndex: "UV-indeks",
+      illuminance: "Belysningsstyrke (lux)",
+      solarRadiation: "Solinnstråling (W/m²)",
+      windSpeed: "Vindhastighet",
+      windSpeedAvg: "Gjennomsnittlig vindhastighet (f.eks. 10-minutters snitt)",
+      windGust: "Vindkast",
+      maxDailyGust: "Høyeste vindkast i dag",
+      windDirection: "Vindretning (grader)",
+      rainRate: "Regnintensitet (mm/t)",
+      rainRateWindow: "Vindu for toppintensitet (minutter, 0 = øyeblikkelig)",
+      separateRainRateLabel: "Vis regnintensitet i stedet for tørr/regner-status",
+      rainToday: "Dagens nedbør (mm)",
+      rainEvent: "Nedbør for pågående byge (mm)",
+      rainMonth: "Månedens nedbør (mm)",
+      rainHour: "Nedbør siste time (mm)",
+      rainWeek: "Ukens nedbør (mm)",
+      rainYear: "Årets nedbør (mm)",
+      rainCumulative: "Regnsensoren er en kumulativ teller (nullstilles aldri)",
+      rainWindowHours: "Regnvindu (timer)",
+      moisture: "Regn-/fuktsensor (valgfritt)",
+      lastWetTimestamp: "Hjelper for siste våte tidspunkt (valgfritt)",
+      lastDryTimestamp: "Hjelper for siste tørre tidspunkt (valgfritt)",
+      showTrend: "Vis temperaturtrendgraf",
+      trendHours: "Antall timer historikk som skal vises",
+      resetDaily: "Nullstill maks/min og trendgraf ved midnatt (lokal tid) i stedet for et glidende vindu",
+      trendOverlay: "Andre linje i trendgrafen (krever tilsvarende sensor ovenfor)",
+      trendOverlayNone: "Ingen",
+      trendChartHeight: "Grafhøyde (px)",
+      trendTempColor: "Farge på temperaturlinje (standard: grønn)",
+      trendHumidityColor: "Farge på fuktighetslinje (standard: blå)",
+      trendPressureColor: "Farge på trykklinje (standard: lilla)",
+      showSunBar: "Vis solposisjonslinje",
+      showDuskTime: "Vis skumringstid i solposisjonslinjen",
+      lightning: "Lyn",
+      lightningStrikes: "Sensor for antall lynnedslag",
+      lightningDistance: "Sensor for avstand til lynnedslag",
+      lastLightningTime: "Sensor for tidspunkt for siste lynnedslag",
+    },
+    conditions: {
+      "clear-night": "Klart (natt)",
+      cloudy: "Skyet",
+      fog: "Tåke",
+      hail: "Hagl",
+      lightning: "Tordenvær",
+      "lightning-rainy": "Tordenvær med regn",
+      partlycloudy: "Delvis skyet",
+      pouring: "Kraftig regn",
+      rainy: "Regn",
+      snowy: "Snø",
+      "snowy-rainy": "Sludd",
+      sunny: "Sol",
+      windy: "Vind",
+      "windy-variant": "Vind og skyet",
+      exceptional: "Eksepsjonelle forhold",
+    },
+    risk: { low: "Lav", moderate: "Moderat", high: "Høy", veryHigh: "Svært høy", dangerous: "Farlig", extreme: "Ekstrem" },
+    labels: {
+      battery: "Stasjonsbatteri",
+      trend: "Temperaturtrend",
+      humidity: "Luftfuktighet",
+      dewPoint: "Duggpunkt",
+      windChill: "Vindavkjøling",
+      humidex: "Humidex",
+      uvIndex: "UV-indeks",
+      heatRisk: "Varmerisiko",
+      wbgt: "WBGT",
+      blackGlobe: "Sort globe",
+      pressure: "Trykk",
+      illuminance: "Belysningsstyrke",
+      rainToday: "I dag totalt",
+      rainEvent: "Byge",
+      rainMonth: "Denne måneden",
+      rainHour: "Siste time",
+      rainWeek: "Denne uken",
+      rainYear: "I år",
+      rainRateUnit: "mm/t",
+      rainRateLabel: "Regnintensitet",
+      rainSensor: "Regnsensor",
+      noRain: "Opphold",
+      raining: "Regner",
+      rainPeak: "Maks",
+      feelsLike: "Føles som",
+      windFrom: "Vind fra",
+      gust: "Vindkast",
+      windAvg: "Snitt",
+      maxDailyGust: "Maks i dag",
+      nightfallIn: "Solnedgang om",
+      duskAt: "Skumring",
+      sunriseIn: "Soloppgang om",
+      noHistory: "Ingen recorder-historikk tilgjengelig ennå",
+      today: "I dag",
+      lessThanMin: "mindre enn 1 min",
+      min: "min",
+      hour: "t",
+      since: "Siden",
+      dash: "—",
+      strikeCount: "Lynnedslag",
+      lightningDistance: "Avstand",
+      lastStrike: "Siste lynnedslag",
+      agoFormat: "{0} siden",
+      solarRadiation: "Solinnstråling",
+      noDetection: "Ingen registrering",
+      day: "d",
+    },
+  },
 };
 
 // Shared tuning constants, pulled out of the render/fetch code below so
@@ -1810,11 +1946,14 @@ function detectLang(hass, config) {
     "en";
 
   // Normalize values such as "pl-PL" and "pl_PL" to "pl".
-  const lang = String(raw)
+  let lang = String(raw)
     .trim()
     .toLowerCase()
     .replace(/_/g, "-")
     .split("-")[0];
+
+  // "no" is the generic code for Norwegian; Bokmål is its usual written form.
+  if (lang === "no") lang = "nb";
 
   // Use a translation only when it exists; otherwise fall back to English.
   return Object.prototype.hasOwnProperty.call(STRINGS, lang) ? lang : "en";
@@ -2083,6 +2222,7 @@ function getFieldGroups(lang) {
                 { value: "it", label: "Italiano (it)" },
                 { value: "da", label: "Dansk (da)" },
                 { value: "nl", label: "Nederlands (nl)" },
+                { value: "nb", label: "Norsk bokmål (nb)" },
               ],
             },
           },

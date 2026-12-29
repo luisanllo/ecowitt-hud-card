@@ -2,6 +2,13 @@
 
 All notable changes to this project are documented here.
 
+## [1.18.0] - 2026-12-29
+
+### Added
+- Norwegian Bokmål translation (`nb`), including Norwegian compass
+  abbreviations (Ø for Øst, V for Vest). The generic code `no` also
+  selects it. Contributed by [@egilje](https://github.com/egilje) (#21).
+
 ## [1.17.0] - 2026-11-29
 
 ### Added
