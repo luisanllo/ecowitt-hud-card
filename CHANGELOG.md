@@ -2,6 +2,13 @@
 
 All notable changes to this project are documented here.
 
+## [Unreleased]
+
+### Changed
+- Norwegian: the rain event is now called "Hendelse" instead of "Byge",
+  which suggests a short shower. Confirmed by
+  [@egilje](https://github.com/egilje) (#21).
+
 ## [1.18.0] - 2026-12-29
 
 ### Added
